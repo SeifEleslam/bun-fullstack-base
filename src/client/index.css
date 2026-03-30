@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: var(--color-teal-500);
+  --color-brand-hover: var(--color-teal-400);
+  
+  --color-bg-page: var(--color-zinc-900);
+  --color-bg-sidebar: #141417;
+  --color-bg-card: var(--color-zinc-800);
+  
+  --color-text-main: var(--color-zinc-200);
+  --color-text-muted: var(--color-zinc-400);
+  --color-text-dim: var(--color-zinc-500);
+  
+  --color-border-subtle: color-mix(in srgb, var(--color-zinc-800), transparent 25%);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-page text-text-main antialiased;
+  }
+}
+
+/* Custom utility for the gaming cards */
+.game-card-overlay {
+  @apply absolute inset-0 flex flex-col justify-end bg-linear-to-b from-transparent via-black/75 to-black;
+}
+
+.btn-icon-circle {
+  @apply flex size-10 items-center justify-center rounded-full transition-all duration-200 sm:size-14;
+}
+
+.nav-tooltip {
+  @apply pointer-events-none absolute -end-2 hidden scale-90 -rotate-12 rounded-md bg-zinc-700/90 px-2 py-1 text-xs text-nowrap text-white opacity-0 backdrop-blur-sm transition duration-150 ease-out group-hover:translate-x-full group-hover:scale-100 group-hover:rotate-0 group-hover:opacity-100 sm:block rtl:group-hover:-translate-x-full;
+}
